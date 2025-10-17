@@ -1,0 +1,118 @@
+﻿@* @model IEnumerable<VvtDay09LabCF.Models.VvtLoai_San_Pham>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtMaLoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtTenLoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtTrangThai)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtMaLoai)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtTenLoai)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtTrangThai)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.vvtId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.vvtId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.vvtId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table> *@
+
+
+@model IEnumerable<VvtDay09LabCF.Models.VvtLoai_San_Pham>
+
+@{
+    ViewData["Title"] = "Danh sách loại sản phẩm";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h4 class="mb-0">Danh sách loại sản phẩm</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="mb-3 text-end">
+                <a asp-action="Create" class="btn btn-success px-4">
+                    <i class="bi bi-plus-circle"></i> Thêm mới
+                </a>
+            </div>
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr class="text-center">
+                        <th>@Html.DisplayNameFor(model => model.vvtMaLoai)</th>
+                        <th>@Html.DisplayNameFor(model => model.vvtTenLoai)</th>
+                        <th>@Html.DisplayNameFor(model => model.vvtTrangThai)</th>
+                        <th style="width: 200px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="text-center">
+                            <td>@item.vvtMaLoai</td>
+                            <td>@item.vvtTenLoai</td>
+                            <td>
+                                @if (item.vvtTrangThai)
+                                {
+                                    <span class="badge bg-success">Kích hoạt</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Không kích hoạt</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.vvtId" class="btn btn-warning btn-sm">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.vvtId" class="btn btn-info btn-sm text-white">
+                                        <i class="bi bi-eye"></i> Xem
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.vvtId" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash-fill"></i> Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

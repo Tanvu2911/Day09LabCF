@@ -1,0 +1,65 @@
+﻿@model IEnumerable<VvtDay09LabCF.Models.VvtSan_Pham>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtMaSanPham)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtTenSanPham)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtHinhAnh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtSoLuong)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtDonGia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vvtLoaiSanPham)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtMaSanPham)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtTenSanPham)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtHinhAnh)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtSoLuong)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtDonGia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.vvtLoaiSanPham)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.vvtId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.vvtId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.vvtId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
